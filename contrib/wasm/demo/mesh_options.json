@@ -1,0 +1,2763 @@
+{
+  "version": 1,
+  "count": 256,
+  "options": [
+    {
+      "name": "Algorithm",
+      "fullName": "Mesh.Algorithm",
+      "type": "number",
+      "default": 6,
+      "description": "2D mesh algorithm (1: MeshAdapt, 2: Automatic, 3: Initial mesh only, 5: Delaunay, 6: Frontal-Delaunay, 7: BAMG, 8: Frontal-Delaunay for Quads, 9: Packing of Parallelograms, 11: Quasi-structured Quad)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "Algorithm3D",
+      "fullName": "Mesh.Algorithm3D",
+      "type": "number",
+      "default": 1,
+      "description": "3D mesh algorithm (1: Delaunay, 3: Initial mesh only, 4: Frontal, 7: MMG3D, 9: R-tree, 10: HXT)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "AlgorithmSwitchOnFailure",
+      "fullName": "Mesh.AlgorithmSwitchOnFailure",
+      "type": "number",
+      "default": 1,
+      "description": "Switch meshing algorithm on failure? (Currently only for 2D Delaunay-based algorithms, switching to MeshAdapt)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "AllowSwapAngle",
+      "fullName": "Mesh.AllowSwapAngle",
+      "type": "number",
+      "default": 10,
+      "description": "Threshold angle (in degrees) between faces normals under which we allow an edge swap",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "AngleSmoothNormals",
+      "fullName": "Mesh.AngleSmoothNormals",
+      "type": "number",
+      "default": 30,
+      "description": "Threshold angle below which normals are not smoothed",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "AngleToleranceFacetOverlap",
+      "fullName": "Mesh.AngleToleranceFacetOverlap",
+      "type": "number",
+      "default": 0.1,
+      "description": "Consider connected facets as overlapping when the dihedral angle between the facets is smaller than the user's defined tolerance (in degrees)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "AnisoMax",
+      "fullName": "Mesh.AnisoMax",
+      "type": "number",
+      "default": 999999999999999945575230987042816,
+      "description": "Maximum anisotropy of the mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "AvgQuality",
+      "fullName": "Mesh.AvgQuality",
+      "type": "number",
+      "default": 0,
+      "description": "Average mesh quality (inverse conditioning number, ICN) after the generation of the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "quality"
+    },
+    {
+      "name": "BdfFieldFormat",
+      "fullName": "Mesh.BdfFieldFormat",
+      "type": "number",
+      "default": 1,
+      "description": "Field format for Nastran BDF files (0: free, 1: small, 2: large)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "Binary",
+      "fullName": "Mesh.Binary",
+      "type": "number",
+      "default": 0,
+      "description": "Write mesh files in binary format (if possible)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "BoundaryLayerFanElements",
+      "fullName": "Mesh.BoundaryLayerFanElements",
+      "type": "number",
+      "default": 5,
+      "description": "Number of elements (per Pi radians) for 2D boundary layer fans",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "BoundaryLayerFanPoints",
+      "fullName": "Mesh.BoundaryLayerFanPoints",
+      "type": "number",
+      "default": 5,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CgnsConstructTopology",
+      "fullName": "Mesh.CgnsConstructTopology",
+      "type": "number",
+      "default": 0,
+      "description": "Reconstruct the model topology (BRep) after reading a CGNS file",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CgnsExportCPEX0045",
+      "fullName": "Mesh.CgnsExportCPEX0045",
+      "type": "number",
+      "default": 0,
+      "description": "Use the CPEX0045 convention when exporting a high-order mesh to CGNS",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CgnsExportStructured",
+      "fullName": "Mesh.CgnsExportStructured",
+      "type": "number",
+      "default": 0,
+      "description": "Export transfinite meshes as structured CGNS grids",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CgnsImportIgnoreBC",
+      "fullName": "Mesh.CgnsImportIgnoreBC",
+      "type": "number",
+      "default": 0,
+      "description": "Ignore information in ZoneBC structures when reading a CGNS file",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CgnsImportIgnoreSolution",
+      "fullName": "Mesh.CgnsImportIgnoreSolution",
+      "type": "number",
+      "default": 0,
+      "description": "Ignore solution when reading a CGNS file",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CgnsImportOrder",
+      "fullName": "Mesh.CgnsImportOrder",
+      "type": "number",
+      "default": 1,
+      "description": "Order of the mesh to be created by coarsening CGNS structured zones (1 to 4)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CharacteristicLengthExtendFromBoundary",
+      "fullName": "Mesh.CharacteristicLengthExtendFromBoundary",
+      "type": "number",
+      "default": 1,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthFactor",
+      "fullName": "Mesh.CharacteristicLengthFactor",
+      "type": "number",
+      "default": 1,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthFromCurvature",
+      "fullName": "Mesh.CharacteristicLengthFromCurvature",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthFromParametricPoints",
+      "fullName": "Mesh.CharacteristicLengthFromParametricPoints",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthFromPoints",
+      "fullName": "Mesh.CharacteristicLengthFromPoints",
+      "type": "number",
+      "default": 1,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthMax",
+      "fullName": "Mesh.CharacteristicLengthMax",
+      "type": "number",
+      "default": 10000000000000000000000,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CharacteristicLengthMin",
+      "fullName": "Mesh.CharacteristicLengthMin",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CheckSurfaceNormalValidity",
+      "fullName": "Mesh.CheckSurfaceNormalValidity",
+      "type": "number",
+      "default": 1,
+      "description": "Check surface mesh validity according to the geometry normal",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "Clip",
+      "fullName": "Mesh.Clip",
+      "type": "number",
+      "default": 0,
+      "description": "Enable clipping planes? (Plane[i]=2^i, i=0,...,5)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "display"
+    },
+    {
+      "name": "Eight",
+      "fullName": "Mesh.Color.Eight",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL8"
+      },
+      "description": "Color 8 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Eighteen",
+      "fullName": "Mesh.Color.Eighteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL18"
+      },
+      "description": "Color 18 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Eleven",
+      "fullName": "Mesh.Color.Eleven",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL11"
+      },
+      "description": "Color 11 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Fifteen",
+      "fullName": "Mesh.Color.Fifteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL15"
+      },
+      "description": "Color 15 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Five",
+      "fullName": "Mesh.Color.Five",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL5"
+      },
+      "description": "Color 5 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Four",
+      "fullName": "Mesh.Color.Four",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL4"
+      },
+      "description": "Color 4 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Fourteen",
+      "fullName": "Mesh.Color.Fourteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL14"
+      },
+      "description": "Color 14 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Hexahedra",
+      "fullName": "Mesh.Color.Hexahedra",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLQ"
+      },
+      "description": "Mesh hexahedron color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Lines",
+      "fullName": "Mesh.Color.Lines",
+      "type": "color",
+      "default": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      },
+      "description": "Mesh line color",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "Nine",
+      "fullName": "Mesh.Color.Nine",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL9"
+      },
+      "description": "Color 9 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Nineteen",
+      "fullName": "Mesh.Color.Nineteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL19"
+      },
+      "description": "Color 19 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Nodes",
+      "fullName": "Mesh.Color.Nodes",
+      "type": "color",
+      "default": {
+        "r": 0,
+        "g": 0,
+        "b": 255,
+        "a": 255
+      },
+      "description": "Mesh node color",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "NodesSup",
+      "fullName": "Mesh.Color.NodesSup",
+      "type": "color",
+      "default": {
+        "r": 255,
+        "g": 0,
+        "b": 255,
+        "a": 255
+      },
+      "description": "Second order mesh node color",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "Normals",
+      "fullName": "Mesh.Color.Normals",
+      "type": "color",
+      "default": {
+        "r": 255,
+        "g": 0,
+        "b": 0,
+        "a": 255
+      },
+      "description": "Normal mesh vector color",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "One",
+      "fullName": "Mesh.Color.One",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL1"
+      },
+      "description": "Color 1 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Points",
+      "fullName": "Mesh.Color.Points",
+      "type": "color",
+      "default": {
+        "r": 0,
+        "g": 0,
+        "b": 255,
+        "a": 255
+      },
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "PointsSup",
+      "fullName": "Mesh.Color.PointsSup",
+      "type": "color",
+      "default": {
+        "r": 255,
+        "g": 0,
+        "b": 255,
+        "a": 255
+      },
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "Prisms",
+      "fullName": "Mesh.Color.Prisms",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLP"
+      },
+      "description": "Mesh prism color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Pyramids",
+      "fullName": "Mesh.Color.Pyramids",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLY"
+      },
+      "description": "Mesh pyramid color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Quadrangles",
+      "fullName": "Mesh.Color.Quadrangles",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLQ"
+      },
+      "description": "Mesh quadrangle color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "Seven",
+      "fullName": "Mesh.Color.Seven",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL7"
+      },
+      "description": "Color 7 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Seventeen",
+      "fullName": "Mesh.Color.Seventeen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL17"
+      },
+      "description": "Color 17 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Six",
+      "fullName": "Mesh.Color.Six",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL6"
+      },
+      "description": "Color 6 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Sixteen",
+      "fullName": "Mesh.Color.Sixteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL16"
+      },
+      "description": "Color 16 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Tangents",
+      "fullName": "Mesh.Color.Tangents",
+      "type": "color",
+      "default": {
+        "r": 255,
+        "g": 255,
+        "b": 0,
+        "a": 255
+      },
+      "description": "Tangent mesh vector color",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Ten",
+      "fullName": "Mesh.Color.Ten",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL10"
+      },
+      "description": "Color 10 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Tetrahedra",
+      "fullName": "Mesh.Color.Tetrahedra",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLT"
+      },
+      "description": "Mesh tetrahedron color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Thirteen",
+      "fullName": "Mesh.Color.Thirteen",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL13"
+      },
+      "description": "Color 13 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Three",
+      "fullName": "Mesh.Color.Three",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL3"
+      },
+      "description": "Color 3 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Triangles",
+      "fullName": "Mesh.Color.Triangles",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLT"
+      },
+      "description": "Mesh triangle color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "Trihedra",
+      "fullName": "Mesh.Color.Trihedra",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COLR"
+      },
+      "description": "Mesh trihedron color (if Mesh.ColorCarousel=0)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Twelve",
+      "fullName": "Mesh.Color.Twelve",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL12"
+      },
+      "description": "Color 12 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Two",
+      "fullName": "Mesh.Color.Two",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL2"
+      },
+      "description": "Color 2 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Zero",
+      "fullName": "Mesh.Color.Zero",
+      "type": "color",
+      "default": {
+        "r": 128,
+        "g": 128,
+        "b": 128,
+        "a": 255,
+        "macro": "COL0"
+      },
+      "description": "Color 0 in color carousel",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ColorCarousel",
+      "fullName": "Mesh.ColorCarousel",
+      "type": "number",
+      "default": 1,
+      "description": "Mesh coloring (0: by element type, 1: by elementary entity, 2: by physical group, 3: by mesh partition)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "colors"
+    },
+    {
+      "name": "CompoundCharacteristicLengthFactor",
+      "fullName": "Mesh.CompoundCharacteristicLengthFactor",
+      "type": "number",
+      "default": 0.5,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "CompoundClassify",
+      "fullName": "Mesh.CompoundClassify",
+      "type": "number",
+      "default": 1,
+      "description": "How are surface mesh elements classified on compounds? (0: on the new discrete surface, 1: on the original geometrical surfaces - incompatible with e.g. high-order meshing)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "CompoundMeshSizeFactor",
+      "fullName": "Mesh.CompoundMeshSizeFactor",
+      "type": "number",
+      "default": 0.5,
+      "description": "Mesh size factor applied to compound parts",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "CpuTime",
+      "fullName": "Mesh.CpuTime",
+      "type": "number",
+      "default": 0,
+      "description": "CPU time (in seconds) for the generation of the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "CreateEdges",
+      "fullName": "Mesh.CreateEdges",
+      "type": "number",
+      "default": 0,
+      "description": "Create mesh edges before saving MSH files",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "CreateFaces",
+      "fullName": "Mesh.CreateFaces",
+      "type": "number",
+      "default": 0,
+      "description": "Create mesh edges before saving MSH files",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "CreateTopologyMsh2",
+      "fullName": "Mesh.CreateTopologyMsh2",
+      "type": "number",
+      "default": 0,
+      "description": "Attempt to (re)create the model topology when reading MSH2 files",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "CrossFieldClosestPoint",
+      "fullName": "Mesh.CrossFieldClosestPoint",
+      "type": "number",
+      "default": 1,
+      "description": "Use closest point to compute 2D crossfield",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "DrawSkinOnly",
+      "fullName": "Mesh.DrawSkinOnly",
+      "type": "number",
+      "default": 0,
+      "description": "Draw only the skin of 3D meshes?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Dual",
+      "fullName": "Mesh.Dual",
+      "type": "number",
+      "default": 0,
+      "description": "Display the dual mesh obtained by barycentric subdivision",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Explode",
+      "fullName": "Mesh.Explode",
+      "type": "number",
+      "default": 1,
+      "description": "Element shrinking factor (between 0 and 1)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "FirstElementTag",
+      "fullName": "Mesh.FirstElementTag",
+      "type": "number",
+      "default": 1,
+      "description": "First tag (>= 1) of mesh elements when generating or renumbering a mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "FirstNodeTag",
+      "fullName": "Mesh.FirstNodeTag",
+      "type": "number",
+      "default": 1,
+      "description": "First tag (>= 1) of mesh nodes when generating or renumbering a mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "FlexibleTransfinite",
+      "fullName": "Mesh.FlexibleTransfinite",
+      "type": "number",
+      "default": 0,
+      "description": "Allow transfinite constraints to be modified for recombination (e.g. Blossom) or by global mesh size factor",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Format",
+      "fullName": "Mesh.Format",
+      "type": "number",
+      "default": 10,
+      "description": "Mesh output format (1: msh, 2: unv, 10: auto, 16: vtk, 19: vrml, 21: mail, 26: pos stat, 27: stl, 28: p3d, 30: mesh, 31: bdf, 32: cgns, 33: med, 34: diff, 38: ir3, 39: inp, 40: ply2, 41: celum, 42: su2, 47: tochnog, 49: neu, 50: matlab)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "Hexahedra",
+      "fullName": "Mesh.Hexahedra",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh hexahedra?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "HighOrderCurveOuterBL",
+      "fullName": "Mesh.HighOrderCurveOuterBL",
+      "type": "number",
+      "default": 0,
+      "description": "Curve also the outer surface of the boundary layer in the fast curving algorithm (0 = do not curve, 1 = curve according to boundary, 2 = curve without breaking outer elements)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderDistCAD",
+      "fullName": "Mesh.HighOrderDistCAD",
+      "type": "number",
+      "default": 0,
+      "description": "Try to optimize distance to CAD in high-order optimizer?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderFastCurvingNewAlgo",
+      "fullName": "Mesh.HighOrderFastCurvingNewAlgo",
+      "type": "number",
+      "default": 0,
+      "description": "Curve boundary layer with new \\\"fast curving\\\" algorithm (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderFixBoundaryNodes",
+      "fullName": "Mesh.HighOrderFixBoundaryNodes",
+      "type": "number",
+      "default": 0,
+      "description": "Fix all (1) or periodic (2) boundary nodes during high-order optimization?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderIterMax",
+      "fullName": "Mesh.HighOrderIterMax",
+      "type": "number",
+      "default": 100,
+      "description": "Maximum number of iterations in high-order optimization pass",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderMaxAngle",
+      "fullName": "Mesh.HighOrderMaxAngle",
+      "type": "number",
+      "default": 0.1745329277777778,
+      "description": "Maximum angle between layers of BL elements for the detection of columns in the fast curving algorithm",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderMaxInnerAngle",
+      "fullName": "Mesh.HighOrderMaxInnerAngle",
+      "type": "number",
+      "default": 0.5235987833333333,
+      "description": "Maximum angle between edges/faces within layers of BL triangles/tets for the detection of columns in the fast curving algorithm",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderMaxRho",
+      "fullName": "Mesh.HighOrderMaxRho",
+      "type": "number",
+      "default": 0.3,
+      "description": "Maximum min/max ratio of edge/face size for the detection of BL element columns in the fast curving algorithm",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderNumLayers",
+      "fullName": "Mesh.HighOrderNumLayers",
+      "type": "number",
+      "default": 6,
+      "description": "Number of layers around a problematic element to consider for high-order optimization, or number of element layers to consider in the boundary layer mesh for high-order fast curving",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderOptimize",
+      "fullName": "Mesh.HighOrderOptimize",
+      "type": "number",
+      "default": 0,
+      "description": "Optimize high-order meshes? (0: none, 1: optimization, 2: elastic+optimization, 3: elastic, 4: fast curving)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderPassMax",
+      "fullName": "Mesh.HighOrderPassMax",
+      "type": "number",
+      "default": 25,
+      "description": "Maximum number of high-order optimization passes (moving barrier)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderPeriodic",
+      "fullName": "Mesh.HighOrderPeriodic",
+      "type": "number",
+      "default": 0,
+      "description": "Force location of nodes for periodic meshes using periodicity transform (0: assume identical parametrisations, 1: invert parametrisations, 2: compute closest point",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderPoissonRatio",
+      "fullName": "Mesh.HighOrderPoissonRatio",
+      "type": "number",
+      "default": 0.33,
+      "description": "Poisson ratio of the material used in the elastic smoother for high-order meshes (between -1.0 and 0.5, excluded)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderPrimSurfMesh",
+      "fullName": "Mesh.HighOrderPrimSurfMesh",
+      "type": "number",
+      "default": 0,
+      "description": "Try to fix flipped surface mesh elements in high-order optimizer?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderSavePeriodic",
+      "fullName": "Mesh.HighOrderSavePeriodic",
+      "type": "number",
+      "default": 0,
+      "description": "Save high-order nodes in periodic section of MSH files?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderSkipQualityCheck",
+      "fullName": "Mesh.HighOrderSkipQualityCheck",
+      "type": "number",
+      "default": 0,
+      "description": "Skip element quality check after high-order mesh generation",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderThresholdMax",
+      "fullName": "Mesh.HighOrderThresholdMax",
+      "type": "number",
+      "default": 2,
+      "description": "Maximum threshold for high-order element optimization",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "HighOrderThresholdMin",
+      "fullName": "Mesh.HighOrderThresholdMin",
+      "type": "number",
+      "default": 0.1,
+      "description": "Minimum threshold for high-order element optimization",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "IgnoreParametrization",
+      "fullName": "Mesh.IgnoreParametrization",
+      "type": "number",
+      "default": 0,
+      "description": "Skip parametrization section when reading meshes in the MSH4 format",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "IgnorePeriodicity",
+      "fullName": "Mesh.IgnorePeriodicity",
+      "type": "number",
+      "default": 1,
+      "description": "Skip periodic node section and skip periodic boundary alignment step when reading meshes in the MSH2 format",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "IgnoreUnknownSections",
+      "fullName": "Mesh.IgnoreUnknownSections",
+      "type": "number",
+      "default": 0,
+      "description": "Skip unknown sections when reading meshes in the MSH4 format (otherwise the contents of these sections are stored as model attributes)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "LabelSampling",
+      "fullName": "Mesh.LabelSampling",
+      "type": "number",
+      "default": 1,
+      "description": "Label sampling rate (display one label every `LabelSampling' elements)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "LabelType",
+      "fullName": "Mesh.LabelType",
+      "type": "number",
+      "default": 0,
+      "description": "Type of element label (0: node/element tag, 1: elementary entity tag, 2: physical entity tag, 3: partition, 4: coordinates)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "LcIntegrationPrecision",
+      "fullName": "Mesh.LcIntegrationPrecision",
+      "type": "number",
+      "default": 1e-09,
+      "description": "Accuracy of evaluation of the LC field for 1D mesh generation",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "Light",
+      "fullName": "Mesh.Light",
+      "type": "number",
+      "default": 1,
+      "description": "Enable lighting for the mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "LightLines",
+      "fullName": "Mesh.LightLines",
+      "type": "number",
+      "default": 2,
+      "description": "Enable lighting for mesh edges (0: no, 1: surfaces, 2: surfaces+volumes",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "LightTwoSide",
+      "fullName": "Mesh.LightTwoSide",
+      "type": "number",
+      "default": 1,
+      "description": "Light both sides of surfaces (leads to slower rendering)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "LineLabels",
+      "fullName": "Mesh.LineLabels",
+      "type": "number",
+      "default": 0,
+      "description": "Display mesh line labels?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "LineNumbers",
+      "fullName": "Mesh.LineNumbers",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "Lines",
+      "fullName": "Mesh.Lines",
+      "type": "number",
+      "default": 0,
+      "description": "Display mesh lines (1D elements)?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "LineWidth",
+      "fullName": "Mesh.LineWidth",
+      "type": "number",
+      "default": 1,
+      "description": "Display width of mesh lines (in pixels)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "MaxIterDelaunay3D",
+      "fullName": "Mesh.MaxIterDelaunay3D",
+      "type": "number",
+      "default": 0,
+      "description": "Maximum number of point insertion iterations in 3D Delaunay mesher (0: unlimited)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MaxNumThreads1D",
+      "fullName": "Mesh.MaxNumThreads1D",
+      "type": "number",
+      "default": 0,
+      "description": "Maximum number of threads for 1D meshing (0: use General.NumThreads)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MaxNumThreads2D",
+      "fullName": "Mesh.MaxNumThreads2D",
+      "type": "number",
+      "default": 0,
+      "description": "Maximum number of threads for 2D meshing (0: use General.NumThreads)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MaxNumThreads3D",
+      "fullName": "Mesh.MaxNumThreads3D",
+      "type": "number",
+      "default": 0,
+      "description": "Maximum number of threads for 3D meshing (0: use General.NumThreads)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MaxRetries",
+      "fullName": "Mesh.MaxRetries",
+      "type": "number",
+      "default": 10,
+      "description": "Maximum number of times meshing is retried on curves and surfaces with a pending mesh; also controls maximum number of recursive subdivisions when self-intersecting 1D meshes are detected",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MedFileMinorVersion",
+      "fullName": "Mesh.MedFileMinorVersion",
+      "type": "number",
+      "default": -1,
+      "description": "Minor version of the MED file format to use (-1: use minor version of the MED library)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MedImportGroupsOfNodes",
+      "fullName": "Mesh.MedImportGroupsOfNodes",
+      "type": "number",
+      "default": 0,
+      "description": "Import groups of nodes (0: no; 1: create geometrical point for each node)?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "MedSingleModel",
+      "fullName": "Mesh.MedSingleModel",
+      "type": "number",
+      "default": 0,
+      "description": "Import MED meshes in the current model, even if several MED mesh names exist",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MeshOnlyEmpty",
+      "fullName": "Mesh.MeshOnlyEmpty",
+      "type": "number",
+      "default": 0,
+      "description": "Mesh only entities that have no existing mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MeshOnlyVisible",
+      "fullName": "Mesh.MeshOnlyVisible",
+      "type": "number",
+      "default": 0,
+      "description": "Mesh only visible entities (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "MeshSizeExtendFromBoundary",
+      "fullName": "Mesh.MeshSizeExtendFromBoundary",
+      "type": "number",
+      "default": 1,
+      "description": "Extend computation of mesh element sizes from the boundaries into the interior (0: never; 1: for surfaces and volumes; 2: for surfaces and volumes, but use smallest surface element edge length instead of longest length in 3D Delaunay; -2: only for surfaces; -3: only for volumes)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeFactor",
+      "fullName": "Mesh.MeshSizeFactor",
+      "type": "number",
+      "default": 1,
+      "description": "Factor applied to all mesh element sizes",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeFromCurvature",
+      "fullName": "Mesh.MeshSizeFromCurvature",
+      "type": "number",
+      "default": 0,
+      "description": "Automatically compute mesh element sizes from curvature, using the value as the target number of elements per 2 * Pi radians",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeFromCurvatureIsotropic",
+      "fullName": "Mesh.MeshSizeFromCurvatureIsotropic",
+      "type": "number",
+      "default": 0,
+      "description": "Force isotropic curvature estimation when the mesh size is computed from curvature",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeFromParametricPoints",
+      "fullName": "Mesh.MeshSizeFromParametricPoints",
+      "type": "number",
+      "default": 0,
+      "description": "Compute mesh element sizes from values given at geometry points defining parametric curves",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeFromPoints",
+      "fullName": "Mesh.MeshSizeFromPoints",
+      "type": "number",
+      "default": 1,
+      "description": "Compute mesh element sizes from values given at geometry points",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeMax",
+      "fullName": "Mesh.MeshSizeMax",
+      "type": "number",
+      "default": 10000000000000000000000,
+      "description": "Maximum mesh element size",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MeshSizeMin",
+      "fullName": "Mesh.MeshSizeMin",
+      "type": "number",
+      "default": 0,
+      "description": "Minimum mesh element size",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "MetisAlgorithm",
+      "fullName": "Mesh.MetisAlgorithm",
+      "type": "number",
+      "default": 1,
+      "description": "METIS partitioning algorithm 'ptype' (1: Recursive, 2: K-way)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "MetisEdgeMatching",
+      "fullName": "Mesh.MetisEdgeMatching",
+      "type": "number",
+      "default": 2,
+      "description": "METIS edge matching type 'ctype' (1: Random, 2: Sorted Heavy-Edge)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "MetisMaxLoadImbalance",
+      "fullName": "Mesh.MetisMaxLoadImbalance",
+      "type": "number",
+      "default": -1,
+      "description": "METIS maximum load imbalance 'ufactor' (-1: default, i.e. 30 for K-way and 1 for Recursive)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "MetisMinConn",
+      "fullName": "Mesh.MetisMinConn",
+      "type": "number",
+      "default": -1,
+      "description": "METIS minimize maximum connectivity of partitions 'minconn' (-1: default)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "MetisObjective",
+      "fullName": "Mesh.MetisObjective",
+      "type": "number",
+      "default": 1,
+      "description": "METIS objective type 'objtype' (1: min. edge-cut, 2: min. communication volume)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "MetisRefinementAlgorithm",
+      "fullName": "Mesh.MetisRefinementAlgorithm",
+      "type": "number",
+      "default": 2,
+      "description": "METIS algorithm for k-way refinement 'rtype' (1: FM-based cut, 2: Greedy, 3: Two-sided node FM, 4: One-sided node FM)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "MinCircleNodes",
+      "fullName": "Mesh.MinCircleNodes",
+      "type": "number",
+      "default": 7,
+      "description": "Minimum number of nodes used to mesh circles and ellipses",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "MinCurveNodes",
+      "fullName": "Mesh.MinCurveNodes",
+      "type": "number",
+      "default": 3,
+      "description": "Minimum number of nodes used to mesh curves other than lines, circles and ellipses",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "MinimumCircleNodes",
+      "fullName": "Mesh.MinimumCircleNodes",
+      "type": "number",
+      "default": 7,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinimumCirclePoints",
+      "fullName": "Mesh.MinimumCirclePoints",
+      "type": "number",
+      "default": 7,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinimumCurveNodes",
+      "fullName": "Mesh.MinimumCurveNodes",
+      "type": "number",
+      "default": 3,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinimumCurvePoints",
+      "fullName": "Mesh.MinimumCurvePoints",
+      "type": "number",
+      "default": 3,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinimumElementsPerTwoPi",
+      "fullName": "Mesh.MinimumElementsPerTwoPi",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinimumLineNodes",
+      "fullName": "Mesh.MinimumLineNodes",
+      "type": "number",
+      "default": 2,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "MinLineNodes",
+      "fullName": "Mesh.MinLineNodes",
+      "type": "number",
+      "default": 2,
+      "description": "Minimum number of nodes used to mesh (straight) lines",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "MinQuality",
+      "fullName": "Mesh.MinQuality",
+      "type": "number",
+      "default": 0,
+      "description": "Minimum mesh quality (inverse conditioning number, ICN) after the generation of the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "quality"
+    },
+    {
+      "name": "MshFileVersion",
+      "fullName": "Mesh.MshFileVersion",
+      "type": "number",
+      "default": 4.1,
+      "description": "Version of the MSH file format to use",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "NbHexahedra",
+      "fullName": "Mesh.NbHexahedra",
+      "type": "number",
+      "default": 0,
+      "description": "Number of hexahedra in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "NbNodes",
+      "fullName": "Mesh.NbNodes",
+      "type": "number",
+      "default": 0,
+      "description": "Number of nodes in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "display"
+    },
+    {
+      "name": "NbPartitions",
+      "fullName": "Mesh.NbPartitions",
+      "type": "number",
+      "default": 0,
+      "description": "Number of partitions",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "NbPrisms",
+      "fullName": "Mesh.NbPrisms",
+      "type": "number",
+      "default": 0,
+      "description": "Number of prisms in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "NbPyramids",
+      "fullName": "Mesh.NbPyramids",
+      "type": "number",
+      "default": 0,
+      "description": "Number of pyramids in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "NbQuadrangles",
+      "fullName": "Mesh.NbQuadrangles",
+      "type": "number",
+      "default": 0,
+      "description": "Number of quadrangles in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "quality"
+    },
+    {
+      "name": "NbTetrahedra",
+      "fullName": "Mesh.NbTetrahedra",
+      "type": "number",
+      "default": 0,
+      "description": "Number of tetrahedra in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "NbTriangles",
+      "fullName": "Mesh.NbTriangles",
+      "type": "number",
+      "default": 0,
+      "description": "Number of triangles in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "quality"
+    },
+    {
+      "name": "NbTrihedra",
+      "fullName": "Mesh.NbTrihedra",
+      "type": "number",
+      "default": 0,
+      "description": "Number of trihedra in the current mesh (read-only)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "other"
+    },
+    {
+      "name": "NewtonConvergenceTestXYZ",
+      "fullName": "Mesh.NewtonConvergenceTestXYZ",
+      "type": "number",
+      "default": 0,
+      "description": "Force inverse surface mapping algorithm (Newton-Raphson) to converge in real coordinates (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "NodeLabels",
+      "fullName": "Mesh.NodeLabels",
+      "type": "number",
+      "default": 0,
+      "description": "Display mesh node labels?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Nodes",
+      "fullName": "Mesh.Nodes",
+      "type": "number",
+      "default": 0,
+      "description": "Display mesh nodes?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "NodeSize",
+      "fullName": "Mesh.NodeSize",
+      "type": "number",
+      "default": 4,
+      "description": "Display size of mesh nodes (in pixels)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "NodeType",
+      "fullName": "Mesh.NodeType",
+      "type": "number",
+      "default": 0,
+      "description": "Display mesh nodes as solid color dots (0) or 3D spheres (1)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Normals",
+      "fullName": "Mesh.Normals",
+      "type": "number",
+      "default": 0,
+      "description": "Display size of normal vectors (in pixels)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "NumSubEdges",
+      "fullName": "Mesh.NumSubEdges",
+      "type": "number",
+      "default": 2,
+      "description": "Number of edge subdivisions used to draw high-order mesh elements",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "OldInitialDelaunay2D",
+      "fullName": "Mesh.OldInitialDelaunay2D",
+      "type": "number",
+      "default": 0,
+      "description": "Use old initial 2D Delaunay code",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Optimize",
+      "fullName": "Mesh.Optimize",
+      "type": "number",
+      "default": 1,
+      "description": "Optimize the mesh to improve the quality of tetrahedral elements",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "OptimizeNetgen",
+      "fullName": "Mesh.OptimizeNetgen",
+      "type": "number",
+      "default": 0,
+      "description": "Optimize the mesh using Netgen to improve the quality of tetrahedral elements",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "OptimizePyramids",
+      "fullName": "Mesh.OptimizePyramids",
+      "type": "number",
+      "default": 0,
+      "description": "Optimize pyramids in hybrid 3D meshes (0: smoother; 1: untangler)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "OptimizeThreshold",
+      "fullName": "Mesh.OptimizeThreshold",
+      "type": "number",
+      "default": 0.3,
+      "description": "Optimize tetrahedra that have a quality below ...",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "PartitionConvertMsh2",
+      "fullName": "Mesh.PartitionConvertMsh2",
+      "type": "number",
+      "default": 1,
+      "description": "When reading partitioned meshes in MSH2 format, create new partition entities",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionCreateGhostCells",
+      "fullName": "Mesh.PartitionCreateGhostCells",
+      "type": "number",
+      "default": 0,
+      "description": "Create ghost cells, i.e. create for each partition a ghost entity containing elements connected to neighboring partitions by at least one node.",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionCreatePhysicals",
+      "fullName": "Mesh.PartitionCreatePhysicals",
+      "type": "number",
+      "default": 1,
+      "description": "Create physical groups for partitions, based on existing physical groups",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionCreateTopology",
+      "fullName": "Mesh.PartitionCreateTopology",
+      "type": "number",
+      "default": 1,
+      "description": "Create boundary representation of partitions",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionHexWeight",
+      "fullName": "Mesh.PartitionHexWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of hexahedral element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionLineWeight",
+      "fullName": "Mesh.PartitionLineWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of line element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionOldStyleMsh2",
+      "fullName": "Mesh.PartitionOldStyleMsh2",
+      "type": "number",
+      "default": 1,
+      "description": "Write partitioned meshes in MSH2 format using old style (i.e. by not referencing new partitioned entities, except on partition boundaries), for backward compatibility",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionPrismWeight",
+      "fullName": "Mesh.PartitionPrismWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of prismatic element (wedge) for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionPyramidWeight",
+      "fullName": "Mesh.PartitionPyramidWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of pyramidal element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionQuadWeight",
+      "fullName": "Mesh.PartitionQuadWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of quadrangle for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionSplitLocalBrep",
+      "fullName": "Mesh.PartitionSplitLocalBrep",
+      "type": "number",
+      "default": 0,
+      "description": "Only export the subset of the topology (BRep) that is relevant when splitting mesh files per partition",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionSplitMeshFiles",
+      "fullName": "Mesh.PartitionSplitMeshFiles",
+      "type": "number",
+      "default": 0,
+      "description": "Write one file for each mesh partition",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionTetWeight",
+      "fullName": "Mesh.PartitionTetWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of tetrahedral element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionTopologyFile",
+      "fullName": "Mesh.PartitionTopologyFile",
+      "type": "number",
+      "default": 0,
+      "description": "Write a .pro file with the partition topology",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionTrihedronWeight",
+      "fullName": "Mesh.PartitionTrihedronWeight",
+      "type": "number",
+      "default": 0,
+      "description": "Weight of trihedron element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PartitionTriWeight",
+      "fullName": "Mesh.PartitionTriWeight",
+      "type": "number",
+      "default": -1,
+      "description": "Weight of triangle element for METIS load balancing (-1: automatic)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "partition"
+    },
+    {
+      "name": "PointNumbers",
+      "fullName": "Mesh.PointNumbers",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "Points",
+      "fullName": "Mesh.Points",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "PointSize",
+      "fullName": "Mesh.PointSize",
+      "type": "number",
+      "default": 4,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "PointType",
+      "fullName": "Mesh.PointType",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "PreserveNumberingMsh2",
+      "fullName": "Mesh.PreserveNumberingMsh2",
+      "type": "number",
+      "default": 0,
+      "description": "Preserve node and element numbering in MSH2 format (will break meshes with multiple physical groups for a single elementary entity)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "Prisms",
+      "fullName": "Mesh.Prisms",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh prisms?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Pyramids",
+      "fullName": "Mesh.Pyramids",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh pyramids?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "QuadqsRemeshingBoldness",
+      "fullName": "Mesh.QuadqsRemeshingBoldness",
+      "type": "number",
+      "default": 0.66,
+      "description": "Controls how much cavity remeshing is allowed to distort the quad mesh. From 0 (no quality decrease during remeshing) to 1 (quality can tend to 0 during remeshing).",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "QuadqsScalingOnTriangulation",
+      "fullName": "Mesh.QuadqsScalingOnTriangulation",
+      "type": "number",
+      "default": 0.75,
+      "description": "Ratio on the edge length between the triangulation and the quadrangulation. Use a small ratio (e.g. 0.5) to get a background triangulation finer than the quad mesh. Useful to get a more accurate cross-field.",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "QuadqsSizemapMethod",
+      "fullName": "Mesh.QuadqsSizemapMethod",
+      "type": "number",
+      "default": 3,
+      "description": "Size map method in QuadQuasiStructured. 0: default, 1: cross-field,2: cross-field + CAD small features adaptation,3: from background mesh (e.g. sizes in current triangulation),4: cross-field + CAD small features adaptation (clamped by background mesh)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "size"
+    },
+    {
+      "name": "QuadqsTopologyOptimizationMethods",
+      "fullName": "Mesh.QuadqsTopologyOptimizationMethods",
+      "type": "number",
+      "default": 0,
+      "description": "Topology optimization methods in QuadQuasiStructured. 0: default (all),100: pattern-based CAD faces,010: disk quadrangulation remeshing,001: cavity remeshing,xxx: combination of multiple methods (e.g. 111 for all)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Quadrangles",
+      "fullName": "Mesh.Quadrangles",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh quadrangles?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "QualityInf",
+      "fullName": "Mesh.QualityInf",
+      "type": "number",
+      "default": 0,
+      "description": "Only display elements whose quality measure is greater than QualityInf",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "QualitySup",
+      "fullName": "Mesh.QualitySup",
+      "type": "number",
+      "default": 0,
+      "description": "Only display elements whose quality measure is smaller than QualitySup",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "QualityType",
+      "fullName": "Mesh.QualityType",
+      "type": "number",
+      "default": 2,
+      "description": "Type of quality measure (0: SICN~signed inverse condition number, 1: SIGE~signed inverse gradient error, 2: gamma~vol/sum_face/max_edge, 3: Disto~minJ/maxJ",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "QuasiTransfinite",
+      "fullName": "Mesh.QuasiTransfinite",
+      "type": "number",
+      "default": 0,
+      "description": "Allow quasi-transfinite meshing of surfaces with non-matching number of nodes on opposite sides",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "RadiusInf",
+      "fullName": "Mesh.RadiusInf",
+      "type": "number",
+      "default": 0,
+      "description": "Only display elements whose longest edge is greater than RadiusInf",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "RadiusSup",
+      "fullName": "Mesh.RadiusSup",
+      "type": "number",
+      "default": 0,
+      "description": "Only display elements whose longest edge is smaller than RadiusSup",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "RandomFactor",
+      "fullName": "Mesh.RandomFactor",
+      "type": "number",
+      "default": 1e-09,
+      "description": "Random factor used in the 2D meshing algorithm (should be increased if RandomFactor * size(triangle)/size(model) approaches machine accuracy)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "RandomFactor3D",
+      "fullName": "Mesh.RandomFactor3D",
+      "type": "number",
+      "default": 1e-12,
+      "description": "Random factor used in the 3D meshing algorithm",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "RandomSeed",
+      "fullName": "Mesh.RandomSeed",
+      "type": "number",
+      "default": 1,
+      "description": "Seed of pseudo-random number generator",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ReadGroupsOfElements",
+      "fullName": "Mesh.ReadGroupsOfElements",
+      "type": "number",
+      "default": 1,
+      "description": "Read groups of elements in UNV meshes (this will discard the elementary entity tags inferred from the element section)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "RecombinationAlgorithm",
+      "fullName": "Mesh.RecombinationAlgorithm",
+      "type": "number",
+      "default": 0,
+      "description": "Mesh recombination algorithm (0: simple, 1: blossom, 2: simple full-quad, 3: blossom full-quad)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "Recombine3DAll",
+      "fullName": "Mesh.Recombine3DAll",
+      "type": "number",
+      "default": 0,
+      "description": "Apply recombination3D algorithm to all volumes, ignoring per-volume spec (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "Recombine3DConformity",
+      "fullName": "Mesh.Recombine3DConformity",
+      "type": "number",
+      "default": 0,
+      "description": "3d recombination conformity type (0: nonconforming, 1: trihedra, 2: pyramids+trihedra, 3:pyramids+hexSplit+trihedra, 4:hexSplit+trihedra)(experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "Recombine3DLevel",
+      "fullName": "Mesh.Recombine3DLevel",
+      "type": "number",
+      "default": 0,
+      "description": "3d recombination level (0: hex, 1: hex+prisms, 2: hex+prism+pyramids) (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "RecombineAll",
+      "fullName": "Mesh.RecombineAll",
+      "type": "number",
+      "default": 0,
+      "description": "Apply recombination algorithm to all surfaces, ignoring per-surface spec",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "RecombineMinimumQuality",
+      "fullName": "Mesh.RecombineMinimumQuality",
+      "type": "number",
+      "default": 0.01,
+      "description": "Minimum quality for quadrangle generated by recombination",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "RecombineNodeRepositioning",
+      "fullName": "Mesh.RecombineNodeRepositioning",
+      "type": "number",
+      "default": 1,
+      "description": "Allow repositioning of nodes during recombination of surface meshes",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "RecombineOptimizeTopology",
+      "fullName": "Mesh.RecombineOptimizeTopology",
+      "type": "number",
+      "default": 5,
+      "description": "Number of topological optimization passes (removal of diamonds, ...) of recombined surface meshes",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "RefineSteps",
+      "fullName": "Mesh.RefineSteps",
+      "type": "number",
+      "default": 10,
+      "description": "Number of refinement steps in the MeshAdapt-based 2D algorithms",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Renumber",
+      "fullName": "Mesh.Renumber",
+      "type": "number",
+      "default": 1,
+      "description": "Renumber nodes and elements in a continuous sequence after mesh generation",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ReparamMaxTriangles",
+      "fullName": "Mesh.ReparamMaxTriangles",
+      "type": "number",
+      "default": 250000,
+      "description": "Maximum number of triangles in a single parametrization patch",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "Reproducible",
+      "fullName": "Mesh.Reproducible",
+      "type": "number",
+      "default": 0,
+      "description": "Try to produce reproducible meshes even when multi-threaded (experimental)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "SaveAll",
+      "fullName": "Mesh.SaveAll",
+      "type": "number",
+      "default": 0,
+      "description": "Save all elements, even if they don't belong to physical groups (for some mesh formats, this removes physical groups altogether)",
+      "deprecated": false,
+      "readonly": true,
+      "category": "export"
+    },
+    {
+      "name": "SaveElementTagType",
+      "fullName": "Mesh.SaveElementTagType",
+      "type": "number",
+      "default": 1,
+      "description": "Type of the element tag saved in mesh formats that don't support saving physical or partition ids (1: elementary, 2: physical, 3: partition)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "SaveGroupsOfElements",
+      "fullName": "Mesh.SaveGroupsOfElements",
+      "type": "number",
+      "default": 1,
+      "description": "Save groups of elements for each physical group (for UNV and INP mesh format) if value is positive; if negative, save groups of elements for physical groups of dimension dim if the (dim+1)^th least significant digit of -Mesh.SaveGroupsOfElements is 1 (for example: -100 will only savesurfaces, while -1010 will save volumes and curves), and for INP skip saving elements of dimension dim altogether if the (dim+1)^th least significant digit of -Mesh.SaveGroupsOfElements is 0",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "SaveGroupsOfNodes",
+      "fullName": "Mesh.SaveGroupsOfNodes",
+      "type": "number",
+      "default": 0,
+      "description": "Save groups of nodes for each physical group (for UNV, INP and Tochnog mesh formats) if value is positive; if negative, save groups of nodes for physical groups of dimension dim if the (dim+1)^th least significant digit of -Mesh.SaveGroupsOfNodes is 1 (for example: -100 will only save surfaces, while -1010 will save volumes and curves); for INP, save groups of nodes for all entities of dimension dim if the (dim+1)^th least significant digit of -Mesh.SaveGroupsOfNodes is 2",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "SaveParametric",
+      "fullName": "Mesh.SaveParametric",
+      "type": "number",
+      "default": 0,
+      "description": "Save parametric coordinates of nodes",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "SaveTopology",
+      "fullName": "Mesh.SaveTopology",
+      "type": "number",
+      "default": 0,
+      "description": "Save model topology in MSH2 output files (this is always saved in MSH3 and above)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "SaveWithoutOrphans",
+      "fullName": "Mesh.SaveWithoutOrphans",
+      "type": "number",
+      "default": 0,
+      "description": "Don't save orphan entities (not connected to any highest dimensional entity in the model) in MSH4 files",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "ScalingFactor",
+      "fullName": "Mesh.ScalingFactor",
+      "type": "number",
+      "default": 1,
+      "description": "Global scaling factor applied to the saved mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "SecondOrderIncomplete",
+      "fullName": "Mesh.SecondOrderIncomplete",
+      "type": "number",
+      "default": 0,
+      "description": "Create incomplete second order elements? (8-node quads, 20-node hexas, etc.)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "SecondOrderLinear",
+      "fullName": "Mesh.SecondOrderLinear",
+      "type": "number",
+      "default": 0,
+      "description": "Should second order nodes (as well as nodes generated with subdivision algorithms) simply be created by linear interpolation?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "SmoothCrossField",
+      "fullName": "Mesh.SmoothCrossField",
+      "type": "number",
+      "default": 0,
+      "description": "Apply n barycentric smoothing passes to the 3D cross field",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "Smoothing",
+      "fullName": "Mesh.Smoothing",
+      "type": "number",
+      "default": 1,
+      "description": "Number of smoothing steps applied to the final mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "SmoothNormals",
+      "fullName": "Mesh.SmoothNormals",
+      "type": "number",
+      "default": 0,
+      "description": "Smooth the mesh normals?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "SmoothRatio",
+      "fullName": "Mesh.SmoothRatio",
+      "type": "number",
+      "default": 1.8,
+      "description": "Ratio between mesh sizes at nodes of a same edge (used in BAMG)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "StlAngularDeflection",
+      "fullName": "Mesh.StlAngularDeflection",
+      "type": "number",
+      "default": 0.3,
+      "description": "Maximum angular deflection when creating STL representations of entities (currently only used with the OpenCASCADE kernel)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "StlLinearDeflection",
+      "fullName": "Mesh.StlLinearDeflection",
+      "type": "number",
+      "default": 0.001,
+      "description": "Maximum relative linear deflection when creating STL representation of entities (currently only used with the OpenCASCADE kernel)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "StlLinearDeflectionRelative",
+      "fullName": "Mesh.StlLinearDeflectionRelative",
+      "type": "number",
+      "default": 1,
+      "description": "Compute the linear deflection for STL representations relative to the length of curves (currently only used with the OpenCASCADE kernel)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "StlOneSolidPerSurface",
+      "fullName": "Mesh.StlOneSolidPerSurface",
+      "type": "number",
+      "default": 0,
+      "description": "Create one solid per surface when exporting STL files? (0: single solid, 1: one solid per face, 2: one solid per physical surface)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "StlRemoveBadTriangles",
+      "fullName": "Mesh.StlRemoveBadTriangles",
+      "type": "number",
+      "default": 0,
+      "description": "Remove bad triangles when importing STL files (1: remove duplicates; 2: remove duplicate and zero-area triangles)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "StlRemoveDuplicateTriangles",
+      "fullName": "Mesh.StlRemoveDuplicateTriangles",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "SubdivisionAlgorithm",
+      "fullName": "Mesh.SubdivisionAlgorithm",
+      "type": "number",
+      "default": 0,
+      "description": "Mesh subdivision algorithm (0: none, 1: all quadrangles, 2: all hexahedra, 3: barycentric)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "algorithm"
+    },
+    {
+      "name": "SurfaceEdges",
+      "fullName": "Mesh.SurfaceEdges",
+      "type": "number",
+      "default": 1,
+      "description": "Display edges of surface mesh?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "SurfaceFaces",
+      "fullName": "Mesh.SurfaceFaces",
+      "type": "number",
+      "default": 0,
+      "description": "Display faces of surface mesh?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "SurfaceLabels",
+      "fullName": "Mesh.SurfaceLabels",
+      "type": "number",
+      "default": 0,
+      "description": "Display surface mesh element labels?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "SurfaceNumbers",
+      "fullName": "Mesh.SurfaceNumbers",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "SwitchElementTags",
+      "fullName": "Mesh.SwitchElementTags",
+      "type": "number",
+      "default": 0,
+      "description": "Invert elementary and physical tags when reading the mesh",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Tangents",
+      "fullName": "Mesh.Tangents",
+      "type": "number",
+      "default": 0,
+      "description": "Display size of tangent vectors (in pixels)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Tetrahedra",
+      "fullName": "Mesh.Tetrahedra",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh tetrahedra?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ToleranceEdgeLength",
+      "fullName": "Mesh.ToleranceEdgeLength",
+      "type": "number",
+      "default": 0,
+      "description": "Skip a model edge in mesh generation if its length is less than user's defined tolerance",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ToleranceInitialDelaunay",
+      "fullName": "Mesh.ToleranceInitialDelaunay",
+      "type": "number",
+      "default": 1e-12,
+      "description": "Tolerance for initial 3D Delaunay mesher",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ToleranceReferenceElement",
+      "fullName": "Mesh.ToleranceReferenceElement",
+      "type": "number",
+      "default": 1e-06,
+      "description": "Tolerance for classifying a point inside a reference element (of size 1)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "TransfiniteTri",
+      "fullName": "Mesh.TransfiniteTri",
+      "type": "number",
+      "default": 0,
+      "description": "Use alternative transfinite arrangement when meshing 3-sided surfaces",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "Triangles",
+      "fullName": "Mesh.Triangles",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh triangles?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "quality"
+    },
+    {
+      "name": "Trihedra",
+      "fullName": "Mesh.Trihedra",
+      "type": "number",
+      "default": 1,
+      "description": "Display mesh trihedra?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "UnvStrictFormat",
+      "fullName": "Mesh.UnvStrictFormat",
+      "type": "number",
+      "default": 1,
+      "description": "Use strict format specification for UNV files, with 'D' for exponents (instead of 'E' as used by some tools)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "export"
+    },
+    {
+      "name": "VolumeEdges",
+      "fullName": "Mesh.VolumeEdges",
+      "type": "number",
+      "default": 1,
+      "description": "Display edges of volume mesh?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "VolumeFaces",
+      "fullName": "Mesh.VolumeFaces",
+      "type": "number",
+      "default": 0,
+      "description": "Display faces of volume mesh?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "VolumeLabels",
+      "fullName": "Mesh.VolumeLabels",
+      "type": "number",
+      "default": 0,
+      "description": "Display volume mesh element labels?",
+      "deprecated": false,
+      "readonly": false,
+      "category": "display"
+    },
+    {
+      "name": "VolumeNumbers",
+      "fullName": "Mesh.VolumeNumbers",
+      "type": "number",
+      "default": 0,
+      "description": "[Deprecated]",
+      "deprecated": true,
+      "readonly": false,
+      "category": "deprecated"
+    },
+    {
+      "name": "Voronoi",
+      "fullName": "Mesh.Voronoi",
+      "type": "number",
+      "default": 0,
+      "description": "Display the voronoi diagram",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    },
+    {
+      "name": "ZoneDefinition",
+      "fullName": "Mesh.ZoneDefinition",
+      "type": "number",
+      "default": 0,
+      "description": "Method for defining a zone (0: single zone, 1: by partition, 2: by physical)",
+      "deprecated": false,
+      "readonly": false,
+      "category": "other"
+    }
+  ]
+}

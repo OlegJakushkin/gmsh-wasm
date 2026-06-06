@@ -1,0 +1,10 @@
+.git
+build
+build-*
+**/build
+**/build-*
+.cursor
+*.md
+doc/texinfo/*.aux
+doc/texinfo/*.log
+doc/texinfo/*.pdf

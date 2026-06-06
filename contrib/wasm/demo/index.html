@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gmsh WASM Mesh Demo</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gmsh WebAssembly Mesh Demo</h1>
+      <p>
+        Edit <code>.geo</code> on the <strong>Code</strong> tab, then switch to
+        <strong>3D view</strong> to mesh and preview with VTK.js.
+      </p>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar left">
+        <section>
+          <h2>Geometry</h2>
+          <label>
+            Preset
+            <select id="geometry"></select>
+          </label>
+          <label>
+            Mesh dimension
+            <select id="dimension">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>
+            Option preset
+            <select id="option-preset"></select>
+          </label>
+          <button id="generate" type="button">Generate mesh (Ctrl+Enter)</button>
+        </section>
+
+        <section>
+          <h2>Display</h2>
+          <label><input id="show-shaded" type="checkbox" checked /> Shaded</label>
+          <label><input id="show-wireframe" type="checkbox" checked /> Wireframe</label>
+          <label><input id="show-nodes" type="checkbox" /> Nodes</label>
+        </section>
+
+        <section class="clip-section">
+          <h2>Cross-section</h2>
+          <p class="section-hint">Cut the mesh to inspect the interior. Use <strong>Mesh element cut</strong> to see tets/pyramids at the plane (not a flat ideal slice).</p>
+          <label class="toggle-row">
+            <input id="clip-enabled" type="checkbox" />
+            <span>Enable cut plane</span>
+          </label>
+          <div class="clip-axis-row" role="group" aria-label="Cut axis">
+            <button type="button" class="clip-axis active" data-axis="x">X</button>
+            <button type="button" class="clip-axis" data-axis="y">Y</button>
+            <button type="button" class="clip-axis" data-axis="z">Z</button>
+          </div>
+          <label class="clip-slider-label">
+            <span>Position <strong id="clip-position-label">50%</strong></span>
+            <input id="clip-position" type="range" min="0" max="100" value="50" step="1" />
+          </label>
+          <label class="toggle-row">
+            <input id="clip-flip" type="checkbox" />
+            <span>Keep opposite side</span>
+          </label>
+          <label>
+            Cut fill
+            <select id="clip-fill">
+              <option value="mesh">Mesh element cut (tets/pyramids/hex)</option>
+              <option value="none">Ideal plane (GPU clip, hollow)</option>
+              <option value="cap">Smooth cap (ideal triangulation)</option>
+            </select>
+          </label>
+          <button type="button" id="clip-reset" class="secondary-btn">Reset cut</button>
+        </section>
+
+        <section>
+          <h2>Volume fill (meshing)</h2>
+          <p class="section-hint">
+            Control how 3D volumes are filled: pure tets, or hybrid hex/prism/pyramid recombination (experimental).
+          </p>
+          <label>
+            3D fill algorithm
+            <select id="volume-algorithm">
+              <option value="1">Delaunay (tet fill)</option>
+              <option value="4">Frontal</option>
+              <option value="10">HXT</option>
+            </select>
+          </label>
+          <label>
+            3D element mix
+            <select id="volume-fill-mode">
+              <option value="0">Tets only (no 3D recombine)</option>
+              <option value="1">Hex + prisms</option>
+              <option value="2">Hex + prisms + pyramids</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            <input id="volume-recombine3d-all" type="checkbox" />
+            <span>Recombine3DAll (apply to all volumes)</span>
+          </label>
+          <label>
+            Pyramid / hybrid conformity
+            <select id="volume-recombine3d-conformity">
+              <option value="0">Non-conforming</option>
+              <option value="1">Trihedra</option>
+              <option value="2">Pyramids + trihedra</option>
+              <option value="3">Pyramids + hex split + trihedra</option>
+              <option value="4">Hex split + trihedra</option>
+            </select>
+          </label>
+          <label class="toggle-row">
+            <input id="volume-optimize-pyramids" type="checkbox" />
+            <span>Optimize pyramids (hybrid meshes)</span>
+          </label>
+          <label class="toggle-row">
+            <input id="volume-optimize" type="checkbox" checked />
+            <span>Optimize tet quality after fill</span>
+          </label>
+          <label>
+            Optimize threshold
+            <input id="volume-optimize-threshold" type="number" min="0" max="1" step="0.05" value="0.3" />
+          </label>
+        </section>
+
+        <section>
+          <h2>Stats</h2>
+          <div id="stats"></div>
+        </section>
+
+        <p id="status">Initializing...</p>
+      </aside>
+
+      <section class="center-col">
+        <div class="center-tabs" role="tablist" aria-label="Editor and 3D view">
+          <button type="button" class="center-tab active" data-pane="code" role="tab" aria-selected="true">
+            Code
+          </button>
+          <button type="button" class="center-tab" data-pane="viewer" role="tab" aria-selected="false">
+            3D view
+          </button>
+        </div>
+        <div class="center-pane">
+          <div class="geo-editor-wrap center-pane-panel is-active" data-pane="code">
+            <div class="geo-editor-toolbar">
+              <span class="geo-editor-title">model.geo</span>
+              <span class="geo-editor-hint">Autocomplete: Mesh.*, geo keywords · Ctrl+Enter to mesh</span>
+            </div>
+            <div id="geo-editor"></div>
+          </div>
+          <div class="viewer-wrap center-pane-panel" data-pane="viewer">
+            <div id="viewer"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar right">
+        <h2>Mesh options</h2>
+        <div id="options-panel"></div>
+      </aside>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

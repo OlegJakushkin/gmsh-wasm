@@ -1,0 +1,50 @@
+services:
+  wasm:
+    profiles: ["build"]
+    build:
+      context: .
+      target: wasm
+    image: gmsh-wasm:local
+
+  wasm-export:
+    profiles: ["setup"]
+    image: gmsh-wasm:local
+    volumes:
+      - ./contrib/wasm/pkg:/host-out
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        mkdir -p /host-out
+        cp -a /src/contrib/wasm/pkg/. /host-out/
+        ls -la /host-out
+    restart: "no"
+
+  vite:
+    build:
+      context: .
+      dockerfile: contrib/wasm/demo/Dockerfile
+      args:
+        WASM_IMAGE: gmsh-wasm:local
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./contrib/wasm/demo:/app
+      - /app/node_modules
+      - ./contrib/wasm/pkg:/app/public/pkg
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+
+  vite-preview:
+    profiles: ["preview"]
+    build:
+      context: .
+      dockerfile: contrib/wasm/demo/Dockerfile
+      args:
+        WASM_IMAGE: gmsh-wasm:local
+    command: ["sh", "-c", "npm run build && npm run preview"]
+    ports:
+      - "4173:4173"
+    volumes:
+      - ./contrib/wasm/pkg:/app/public/pkg
