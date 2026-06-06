@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const demoDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const srcPkg = join(demoDir, "..", "pkg");
 const dstPkg = join(demoDir, "public", "pkg");
+const meshOptionsSrc = join(demoDir, "mesh_options.json");
+const meshOptionsDst = join(demoDir, "public", "mesh_options.json");
 
 function hasWasmArtifacts(dir) {
   return (
@@ -36,6 +38,12 @@ if (!hasWasmArtifacts(srcPkg)) {
 
 for (const name of readdirSync(srcPkg)) {
   cpSync(join(srcPkg, name), join(dstPkg, name), { force: true });
+}
+
+if (existsSync(meshOptionsSrc)) {
+  cpSync(meshOptionsSrc, meshOptionsDst, { force: true });
+} else {
+  console.warn(`Warning: ${meshOptionsSrc} not found (run wasm build to generate it).`);
 }
 
 console.log(`Copied WASM artifacts to ${dstPkg}`);

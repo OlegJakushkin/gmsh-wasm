@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 
+#include "GmshConfig.h"
+
 extern "C" {
 #include "gmshc.h"
 }
@@ -268,6 +270,48 @@ int gmshWasmGetEntityCount(int dim)
   return count;
 }
 
+bool gmshWasmHasOpenCascade()
+{
+#if defined(HAVE_OCC)
+  return true;
+#else
+  return false;
+#endif
+}
+
+struct WasmCapabilities {
+  bool builtInSolver;
+  bool petsc;
+  bool getdp;
+  bool openCascade;
+};
+
+WasmCapabilities gmshWasmGetCapabilities()
+{
+  WasmCapabilities caps;
+#if defined(HAVE_SOLVER)
+  caps.builtInSolver = true;
+#else
+  caps.builtInSolver = false;
+#endif
+#if defined(HAVE_PETSC)
+  caps.petsc = true;
+#else
+  caps.petsc = false;
+#endif
+#if defined(HAVE_GETDP)
+  caps.getdp = true;
+#else
+  caps.getdp = false;
+#endif
+#if defined(HAVE_OCC)
+  caps.openCascade = true;
+#else
+  caps.openCascade = false;
+#endif
+  return caps;
+}
+
 EMSCRIPTEN_BINDINGS(gmsh_wasm_module)
 {
   emscripten::value_object<MeshData>("MeshData")
@@ -282,6 +326,12 @@ EMSCRIPTEN_BINDINGS(gmsh_wasm_module)
   emscripten::register_vector<int>("VectorInt");
   emscripten::register_vector<std::vector<size_t>>("VectorVectorSizeT");
 
+  emscripten::value_object<WasmCapabilities>("WasmCapabilities")
+    .field("builtInSolver", &WasmCapabilities::builtInSolver)
+    .field("petsc", &WasmCapabilities::petsc)
+    .field("getdp", &WasmCapabilities::getdp)
+    .field("openCascade", &WasmCapabilities::openCascade);
+
   emscripten::function("initialize", &gmshWasmInitialize);
   emscripten::function("finalize", &gmshWasmFinalize);
   emscripten::function("isInitialized", &gmshWasmIsInitialized);
@@ -295,4 +345,6 @@ EMSCRIPTEN_BINDINGS(gmsh_wasm_module)
   emscripten::function("getMesh", &gmshWasmGetMesh);
   emscripten::function("getLastError", &gmshWasmGetLastError);
   emscripten::function("getEntityCount", &gmshWasmGetEntityCount);
+  emscripten::function("hasOpenCascade", &gmshWasmHasOpenCascade);
+  emscripten::function("getCapabilities", &gmshWasmGetCapabilities);
 }

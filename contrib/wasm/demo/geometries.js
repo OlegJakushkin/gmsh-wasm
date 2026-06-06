@@ -194,6 +194,147 @@ Physical Surface("Generated_surfaces") = {out[2], out[3], out[4], out[5], out[6]
 Mesh.CharacteristicLengthMin = lc;
 Mesh.CharacteristicLengthMax = lc;`;
 
+export const BLOCK_CYL_HOLE_FEM_GEO = `// Block with cylindrical hole — browser FEM demo (linear elasticity).
+// Fixed on front face (z=0); downward force on back face (z=Depth).
+// Coarse outer mesh + fine hole (point lc + transfinite circle — no Field[]).
+// Edit lcOuter / lcHole then use Generate mesh (not Run FEM) to rebuild.
+
+Mesh.Algorithm = 6;
+Mesh.Algorithm3D = 1;
+
+lcOuter = 0.28;
+lcHole = 0.035;
+
+Lx = 4.0;
+Ly = 2.0;
+Depth = 1.0;
+r = 0.45;
+cx = 0.0;
+cy = 0.0;
+
+Point(1) = {-Lx/2, -Ly/2, 0, lcOuter};
+Point(2) = { Lx/2, -Ly/2, 0, lcOuter};
+Point(3) = { Lx/2,  Ly/2, 0, lcOuter};
+Point(4) = {-Lx/2,  Ly/2, 0, lcOuter};
+
+Line(1) = {1, 2};
+Line(2) = {2, 3};
+Line(3) = {3, 4};
+Line(4) = {4, 1};
+Curve Loop(10) = {1, 2, 3, 4};
+
+Point(5) = {cx,     cy,     0, lcHole};
+Point(6) = {cx + r, cy,     0, lcHole};
+Point(7) = {cx,     cy + r, 0, lcHole};
+Point(8) = {cx - r, cy,     0, lcHole};
+Point(9) = {cx,     cy - r, 0, lcHole};
+
+Circle(5) = {6, 5, 7};
+Circle(6) = {7, 5, 8};
+Circle(7) = {8, 5, 9};
+Circle(8) = {9, 5, 6};
+
+Transfinite Curve {5, 6, 7, 8} = 18;
+
+Curve Loop(20) = {-8, -7, -6, -5};
+Plane Surface(30) = {10, 20};
+
+Mesh.MeshSizeFromPoints = 1;
+Mesh.MeshSizeFromCurvature = 0;
+Mesh.MeshSizeExtendFromBoundary = 1;
+Mesh.MeshSizeMin = lcHole;
+Mesh.MeshSizeMax = lcOuter;
+
+out[] = Extrude {0, 0, Depth} { Surface{30}; };
+
+Physical Volume("Block_with_cylindrical_hole") = {out[1]};
+Physical Surface("Front_face") = {30};
+Physical Surface("Back_face") = {out[0]};`;
+
+export const REGIONAL_MESH_2D_GEO = `// Regional mesh rules — four adjacent panels on one plate (built-in kernel).
+//
+// Each Physical Surface uses different sizing / meshing rules:
+//   SW  Coarse_triangles     — large lc on corners only (triangles, Frontal-Delaunay)
+//   SE  Fine_corner_control  — small lc on SE corner points
+//   NW  Structured_quads     — medium lc + Recombine Surface → quad mesh
+//   NE  Box_field_panel      — Box background field (fine inside, coarse outside)
+//
+// Gmsh combines point sizes, fields, and per-surface Recombine via min() of constraints.
+// Toggle wireframe in the viewer to compare element sizes and types.
+
+Mesh.Algorithm = 6;
+Mesh.CharacteristicLengthFromPoints = 1;
+Mesh.RecombineAll = 0;
+
+lc_far = 0.22;
+lc_mid = 0.11;
+lc_near = 0.045;
+
+// 3×3 point grid on [0, 2] × [0, 2] — lc varies by region
+Point(1) = {0, 0, 0, lc_far};
+Point(2) = {1, 0, 0, lc_mid};
+Point(3) = {2, 0, 0, lc_near};
+Point(4) = {0, 1, 0, lc_mid};
+Point(5) = {1, 1, 0, lc_mid};
+Point(6) = {2, 1, 0, lc_near};
+Point(7) = {0, 2, 0, lc_mid};
+Point(8) = {1, 2, 0, lc_mid};
+Point(9) = {2, 2, 0, lc_near};
+
+Line(1) = {1, 2};
+Line(2) = {2, 5};
+Line(3) = {5, 4};
+Line(4) = {4, 1};
+Curve Loop(10) = {1, 2, 3, 4};
+Plane Surface(11) = {10};
+
+Line(5) = {2, 3};
+Line(6) = {3, 6};
+Line(7) = {6, 5};
+Line(8) = {5, 2};
+Curve Loop(20) = {5, 6, 7, 8};
+Plane Surface(21) = {20};
+
+Line(9) = {4, 5};
+Line(10) = {5, 8};
+Line(11) = {8, 7};
+Line(12) = {7, 4};
+Curve Loop(30) = {9, 10, 11, 12};
+Plane Surface(31) = {30};
+
+Line(13) = {5, 6};
+Line(14) = {6, 9};
+Line(15) = {9, 8};
+Line(16) = {8, 5};
+Curve Loop(40) = {13, 14, 15, 16};
+Plane Surface(41) = {40};
+
+Physical Surface("Coarse_triangles") = {11};
+Physical Surface("Fine_corner_control") = {21};
+Physical Surface("Structured_quads") = {31};
+Physical Surface("Box_field_panel") = {41};
+
+// NW panel: quad-dominant surface mesh (different rule from triangle panels)
+Recombine Surface {31};
+
+// NE panel: size field — fine in the quadrant, smooth transition at the boundary
+Field[1] = Box;
+Field[1].VIn = lc_near;
+Field[1].VOut = lc_far;
+Field[1].XMin = 1.0;
+Field[1].XMax = 2.0;
+Field[1].YMin = 1.0;
+Field[1].YMax = 2.0;
+Field[1].Thickness = 0.35;
+Background Field = 1;`;
+
+export const DEFAULT_FEM_BC = {
+  fixed: { axis: "z", value: 0, tol: 0.04 },
+  load: { axis: "z", value: 1.0, tol: 0.04, direction: [0, 0, -1], magnitude: 1500 },
+  E: 2e9,
+  nu: 0.3,
+};
+
 export const GEO_PRESETS = {
   sphereBoolean3d: {
     label: "Sphere A minus B (-0.5 shift)",
@@ -206,6 +347,20 @@ export const GEO_PRESETS = {
     dim: 3,
     optionPreset: "volumeInterior3d",
     geo: BLOCK_CYL_HOLE_GEO,
+  },
+  blockCylHoleFem3d: {
+    label: "Block + hole — FEM force demo",
+    dim: 3,
+    optionPreset: "femCoarse3d",
+    geo: BLOCK_CYL_HOLE_FEM_GEO,
+    fem: { ...DEFAULT_FEM_BC },
+    autoRunFem: true,
+  },
+  regionalMesh2d: {
+    label: "Regional mesh rules (2D plate)",
+    dim: 2,
+    optionPreset: "regionalMesh2d",
+    geo: REGIONAL_MESH_2D_GEO,
   },
   sphere3d: {
     label: "Single unit sphere",
@@ -315,6 +470,27 @@ export const OPTION_PRESETS = {
       "Mesh.Recombine3DAll": 0,
       "Mesh.Recombine3DLevel": 0,
       "Mesh.Recombine3DConformity": 0,
+    },
+  },
+  femCoarse3d: {
+    label: "FEM demo mesh (coarse/fine regions)",
+    values: {
+      "Mesh.Algorithm": 6,
+      "Mesh.Algorithm3D": 1,
+      "Mesh.MeshSizeFromPoints": 1,
+      "Mesh.MeshSizeFromCurvature": 0,
+      "Mesh.MeshSizeExtendFromBoundary": 1,
+      "Mesh.Optimize": 1,
+      "Mesh.Recombine3DLevel": 0,
+    },
+  },
+  regionalMesh2d: {
+    label: "Regional sizing (2D fields + quads)",
+    values: {
+      "Mesh.Algorithm": 6,
+      "Mesh.CharacteristicLengthFromPoints": 1,
+      "Mesh.RecombineAll": 0,
+      "Mesh.Optimize": 1,
     },
   },
   pyramidalFill3d: {

@@ -2,7 +2,8 @@
 # Requires: git, Python 3, CMake, Ninja. Installs Emscripten locally on first run.
 param(
   [switch]$SkipEmsdkInstall,
-  [switch]$Clean
+  [switch]$Clean,
+  [switch]$WithOCC
 )
 
 $ErrorActionPreference = "Stop"
@@ -60,7 +61,17 @@ python (Join-Path $WasmDir "scripts\generate_mesh_options.py") `
   (Join-Path $Root "src\common\DefaultOptions.h") `
   (Join-Path $WasmDir "demo\mesh_options.json")
 
+if ($WithOCC) {
+  $OcctRoot = if ($env:OCCT_WASM_ROOT) { $env:OCCT_WASM_ROOT } else { "C:\occt-wasm" }
+  $env:OCCT_WASM_ROOT = $OcctRoot
+  Write-Host "Building OpenCASCADE for Emscripten (OCCT_WASM_ROOT=$OcctRoot)..."
+  bash (Join-Path $WasmDir "scripts\build-occt-wasm.sh")
+  if ($LASTEXITCODE -ne 0) { throw "OCCT WASM build failed" }
+}
+
 Write-Host "Configuring WASM build..."
+$OccFlag = @()
+if ($WithOCC) { $OccFlag = @("-DENABLE_WASM_OCC=ON") }
 if ($Clean) {
   if (Test-Path $BuildDir) {
     try {
@@ -71,7 +82,7 @@ if ($Clean) {
     }
   }
 }
-emcmake cmake -G Ninja -DCMAKE_BUILD_TYPE=Release `
+emcmake cmake -G Ninja -DCMAKE_BUILD_TYPE=Release @OccFlag `
   -S $WasmDir -B $BuildDir
 if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
 

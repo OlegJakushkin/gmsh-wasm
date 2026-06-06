@@ -1,6 +1,7 @@
 import vtkPoints from "@kitware/vtk.js/Common/Core/Points";
 import vtkCellArray from "@kitware/vtk.js/Common/Core/CellArray";
 import vtkPolyData from "@kitware/vtk.js/Common/DataModel/PolyData";
+import vtkDataArray from "@kitware/vtk.js/Common/Core/DataArray";
 
 const CORNER_NODES = {
   1: 2,
@@ -103,7 +104,7 @@ function extractSurfaceFromVolume(tagToIndex, elementType, elementTags, flatNode
   return surfaceFaces;
 }
 
-export function meshDataToSurfacePolyData(meshData, { preferVolumeBoundary = false } = {}) {
+export function meshDataToSurfacePolyData(meshData, { preferVolumeBoundary = false, pointScalars = null } = {}) {
   const tagToIndex = buildTagToIndex(meshData.nodeTags);
   const points = vtkPoints.newInstance();
   points.setData(Float32Array.from(meshData.coords), 3);
@@ -166,6 +167,13 @@ export function meshDataToSurfacePolyData(meshData, { preferVolumeBoundary = fal
   polyData.setPoints(points);
   if (surfaceCellCount > 0) polyData.setPolys(polys);
   if (lines.getNumberOfCells() > 0) polyData.setLines(lines);
+  if (pointScalars?.values && pointScalars.values.length === meshData.nodeTags.length) {
+    const scalars = vtkDataArray.newInstance({
+      name: pointScalars.name || "field",
+      values: Float32Array.from(pointScalars.values),
+    });
+    polyData.getPointData().setScalars(scalars);
+  }
   return polyData;
 }
 

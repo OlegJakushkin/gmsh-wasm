@@ -127,6 +127,55 @@
         </section>
 
         <section>
+          <h2>FEM (browser)</h2>
+          <p class="section-hint">
+            Linear elasticity on tet mesh (JavaScript). After <strong>Run FEM</strong>, the shaded surface uses a
+            blue → orange → red color map for the selected field (displacement or stress).
+          </p>
+          <label>
+            Result field
+            <select id="fem-field">
+              <option value="dispMag">Displacement magnitude</option>
+              <option value="vonMises">von Mises stress</option>
+            </select>
+          </label>
+          <label class="clip-slider-label">
+            <span>Mesh bend at full load <strong id="fem-warp-label">35% of size</strong></span>
+            <input id="fem-warp-scale" type="range" min="0" max="100" value="35" step="1" />
+          </label>
+          <label class="clip-slider-label">
+            <span>Force magnitude <strong id="fem-force-label">1500 N</strong></span>
+            <input id="fem-force" type="range" min="100" max="8000" value="1500" step="100" />
+          </label>
+          <p class="section-hint">
+            <strong>Generate mesh</strong> rebuilds from <code>.geo</code> (node/element counts change).
+            <strong>Run FEM</strong> only re-solves on the current mesh.
+          </p>
+          <button type="button" id="fem-run">Run FEM on current mesh</button>
+          <label>
+            Frames per cycle
+            <input id="fem-frames" type="number" min="2" max="120" value="24" step="1" />
+          </label>
+          <label class="clip-slider-label">
+            <span>Frame <strong id="fem-frame-label">1 / 24</strong></span>
+            <input id="fem-frame" type="range" min="0" max="23" value="0" step="1" />
+          </label>
+          <label class="clip-slider-label">
+            <span>Playback <strong id="fem-fps-label">10 fps</strong></span>
+            <input id="fem-fps" type="range" min="1" max="30" value="10" step="1" />
+          </label>
+          <label class="toggle-row">
+            <input id="fem-animate" type="checkbox" />
+            <span>Play animation (loop)</span>
+          </label>
+          <p class="section-hint">
+            Frame 1 = no load (flat blue, undeformed mesh). Last frame = full stress colors + visible mesh bending.
+            <strong>Mesh bend at full load</strong> sets how far the surface moves at 100% load (typical 20–50%).
+          </p>
+          <div id="fem-stats" class="section-hint"></div>
+        </section>
+
+        <section>
           <h2>Stats</h2>
           <div id="stats"></div>
         </section>

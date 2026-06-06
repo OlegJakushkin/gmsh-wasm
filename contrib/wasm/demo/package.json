@@ -11,7 +11,10 @@
     "dev": "vite",
     "dev:docker": "docker compose --profile build build wasm && docker compose up vite --build",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 4173"
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:browser:fem": "node scripts/browser-smoke.mjs http://localhost:4173/ --fem",
+    "test:fem": "node scripts/fem-sanity.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",

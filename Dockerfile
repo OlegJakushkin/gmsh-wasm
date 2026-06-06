@@ -69,7 +69,17 @@ RUN python3 /src/contrib/wasm/scripts/generate_mesh_options.py \
         /src/src/common/DefaultOptions.h \
         /src/contrib/wasm/demo/mesh_options.json
 
-RUN emcmake cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
+ARG ENABLE_WASM_OCC=0
+ENV OCCT_WASM_ROOT=/opt/occt-wasm
+
+RUN if [ "$ENABLE_WASM_OCC" = "1" ]; then \
+      bash /src/contrib/wasm/scripts/build-occt-wasm.sh; \
+    fi
+
+RUN OCC_CMAKE_FLAG=""; \
+    if [ "$ENABLE_WASM_OCC" = "1" ]; then OCC_CMAKE_FLAG="-DENABLE_WASM_OCC=ON"; fi; \
+    emcmake cmake -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    $OCC_CMAKE_FLAG \
     -S /src/contrib/wasm -B /build/wasm \
     && ninja -C /build/wasm gmsh_wasm
 

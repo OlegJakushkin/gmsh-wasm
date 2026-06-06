@@ -1,10 +1,11 @@
 import { VtkMeshViewer } from "./ui/vtk-mesh-viewer.js";
 import { GeoEditor } from "./ui/geo-editor.js";
 import { OptionsPanel } from "./ui/options-panel.js";
-import { GEO_PRESETS, OPTION_PRESETS } from "./geometries.js";
+import { GEO_PRESETS, OPTION_PRESETS, DEFAULT_FEM_BC } from "./geometries.js";
+import { solveLinearElasticity } from "./fem/linear-elasticity.js";
 import { loadGmshModule, wasmAssetUrl } from "./gmsh-loader.js";
 import { normalizeMeshData } from "./wasm-utils.js";
-import { normalizeGeo, parseGeoMeshOptions, geoSourcesEqual } from "./geo-utils.js";
+import { normalizeGeo, parseGeoMeshOptions, geoSourcesEqual, requiresOpenCascade, openCascadeWasmError } from "./geo-utils.js";
 import { parseMeshBooleanDirective, applyMeshBooleanDifference } from "./mesh-boolean.js";
 import {
   appendGmshLog,
@@ -37,6 +38,19 @@ const volumeFillMode = document.getElementById("volume-fill-mode");
 const volumeRecombine3dAll = document.getElementById("volume-recombine3d-all");
 const volumeRecombine3dConformity = document.getElementById("volume-recombine3d-conformity");
 const volumeOptimizePyramids = document.getElementById("volume-optimize-pyramids");
+const femField = document.getElementById("fem-field");
+const femWarpScale = document.getElementById("fem-warp-scale");
+const femWarpLabel = document.getElementById("fem-warp-label");
+const femForce = document.getElementById("fem-force");
+const femForceLabel = document.getElementById("fem-force-label");
+const femRun = document.getElementById("fem-run");
+const femFrames = document.getElementById("fem-frames");
+const femFrame = document.getElementById("fem-frame");
+const femFrameLabel = document.getElementById("fem-frame-label");
+const femFps = document.getElementById("fem-fps");
+const femFpsLabel = document.getElementById("fem-fps-label");
+const femAnimate = document.getElementById("fem-animate");
+const femStats = document.getElementById("fem-stats");
 const centerTabButtons = document.querySelectorAll(".center-tab");
 const centerPanePanels = document.querySelectorAll(".center-pane-panel");
 
@@ -49,6 +63,9 @@ let geoEditor = null;
 let viewer = null;
 let lastMeshedGeo = "";
 let geoDirty = false;
+let lastMeshData = null;
+let currentFemBc = { ...DEFAULT_FEM_BC };
+let currentFemPreset = false;
 
 clearStats(statsEl);
 
@@ -255,6 +272,12 @@ function loadPresetIntoEditor(presetKey) {
   if (!preset || !geoEditor) return;
   geoEditor.setValue(preset.geo.trim(), { silent: true });
   dimSelect.value = String(preset.dim);
+  currentFemBc = preset.fem ? { ...DEFAULT_FEM_BC, ...preset.fem } : { ...DEFAULT_FEM_BC };
+  currentFemPreset = Boolean(preset.autoRunFem);
+  if (currentFemBc.load?.magnitude) {
+    femForce.value = String(Math.round(currentFemBc.load.magnitude));
+    updateFemForceLabel();
+  }
   if (preset.optionPreset && OPTION_PRESETS[preset.optionPreset]) {
     presetSelect.value = preset.optionPreset;
     if (optionsPanel) {
@@ -264,6 +287,109 @@ function loadPresetIntoEditor(presetKey) {
   }
   geoDirty = false;
   lastMeshedGeo = "";
+}
+
+function updateFemWarpLabel() {
+  femWarpLabel.textContent = `${femWarpScale.value}% of size`;
+}
+
+function updateFemForceLabel() {
+  femForceLabel.textContent = `${femForce.value} N`;
+}
+
+function syncFemFrameControls(state) {
+  if (!state) return;
+  const maxFrame = Math.max(0, state.frameCount - 1);
+  femFrame.max = String(maxFrame);
+  femFrame.value = String(state.frame);
+  femFrame.disabled = state.playing;
+  femFrames.disabled = state.playing;
+  femFrameLabel.textContent = `${state.frame + 1} / ${state.frameCount} (${(state.loadFactor * 100).toFixed(0)}% load)`;
+  if (viewer?.femResult && femStats.innerHTML.includes("Load factor")) {
+    femStats.innerHTML = femStats.innerHTML.replace(
+      /<div><strong>Load factor:<\/strong> [^<]+<\/div>/,
+      `<div><strong>Load factor:</strong> ${state.loadFactor.toFixed(3)}</div>`,
+    );
+  }
+}
+
+function updateFemFpsLabel() {
+  femFpsLabel.textContent = `${femFps.value} fps`;
+}
+
+function updateFemStats(result) {
+  if (!result) {
+    femStats.textContent = "Run FEM after generating a 3D volume mesh.";
+    return;
+  }
+  femStats.innerHTML = `
+    <div><strong>Tets:</strong> ${result.stats.tets}</div>
+    <div><strong>Fixed / loaded nodes:</strong> ${result.stats.fixedNodes} / ${result.stats.loadNodes}</div>
+    <div><strong>Max |u|:</strong> ${result.stats.maxDisp.toExponential(3)}</div>
+    <div><strong>Max von Mises:</strong> ${result.stats.maxStress.toExponential(3)}</div>
+    <div><strong>Load factor:</strong> ${(viewer?.getFemAnimationState?.().loadFactor ?? 1).toFixed(3)}</div>
+  `;
+}
+
+function runFemOnCurrentMesh() {
+  if (!viewer || !lastMeshData) {
+    setStatus("Generate a 3D mesh before running FEM.", true);
+    return;
+  }
+  femRun.disabled = true;
+  setStatus("Running browser FEM (linear elasticity)...");
+  try {
+    const bc = {
+      ...currentFemBc,
+      load: {
+        ...currentFemBc.load,
+        magnitude: Number(femForce.value),
+      },
+    };
+    const t0 = performance.now();
+    const result = solveLinearElasticity(lastMeshData, bc);
+    const elapsed = performance.now() - t0;
+    viewer.setFemOptions({
+      warpScale: Number(femWarpScale.value),
+      fieldName: femField.value,
+    });
+    viewer.setFemResult(result, femField.value);
+    if (femAnimate.checked) {
+      viewer.setFemAnimationOptions({ playing: true });
+    } else {
+      const lastFrame = Math.max(0, Number(femFrames.value) - 1);
+      viewer.setFemAnimationOptions({ playing: false, frame: lastFrame });
+    }
+    syncFemFrameControls(viewer.getFemAnimationState());
+    updateFemStats(result);
+    setStatus(`FEM finished in ${elapsed.toFixed(0)} ms — showing ${femField.value}.`);
+  } catch (error) {
+    const message = formatUserError(error, "FEM");
+    showStatsError(statsEl, message);
+    setStatus(message.split("\n")[0], true);
+  } finally {
+    femRun.disabled = false;
+  }
+}
+
+function applyFemDisplayOptions() {
+  if (!viewer) return;
+  viewer.setFemOptions({
+    warpScale: Number(femWarpScale.value),
+    fieldName: femField.value,
+  });
+  if (!femAnimate.checked && viewer.femResult) {
+    femFrame.value = String(Math.max(0, Number(femFrames.value) - 1));
+  }
+  viewer.setFemAnimationOptions({
+    frameCount: Number(femFrames.value),
+    fps: Number(femFps.value),
+    playing: femAnimate.checked,
+    frame: femAnimate.checked
+      ? undefined
+      : Number(femFrame.value || Math.max(0, Number(femFrames.value) - 1)),
+  });
+  syncFemFrameControls(viewer.getFemAnimationState());
 }
 
 function setCenterTabsEnabled(enabled) {
@@ -296,6 +422,7 @@ function ensureViewer() {
   }
   if (!viewer) {
     viewer = new VtkMeshViewer(container);
+    viewer.onFemFrameChange = syncFemFrameControls;
   }
   return viewer;
 }
@@ -303,12 +430,19 @@ function ensureViewer() {
 async function generateMesh() {
   if (!gmsh || !geoEditor) return;
 
-  setCenterPane("viewer");
-  await waitForLayout();
-
   const dim = Number(dimSelect.value || GEO_PRESETS[geoSelect.value]?.dim || 3);
   const geoSource = geoEditor.getValue();
   const normalizedGeo = normalizeGeo(geoSource);
+
+  if (requiresOpenCascade(geoSource) && !window.__gmshWasmHasOcc) {
+    const message = openCascadeWasmError(geoSource);
+    showStatsError(statsEl, message);
+    setStatus("OpenCASCADE is not available in this WASM build.", true);
+    return;
+  }
+
+  setCenterPane("viewer");
+  await waitForLayout();
 
   setStatus(`Meshing (${dim}D) from editor...`);
   generateBtn.disabled = true;
@@ -367,6 +501,7 @@ async function generateMesh() {
     ensureViewer();
     const useVolumeBoundary = booleanSpec?.mode === "difference";
     viewer.renderMesh(meshData, { preferVolumeBoundary: useVolumeBoundary });
+    lastMeshData = meshData;
     updateDisplay();
     syncClipUIFromViewer();
     updateStats(meshData, elapsed, booleanNote);
@@ -377,6 +512,11 @@ async function generateMesh() {
     setStatus(`Mesh generated (${dim}D) from editor.`);
     await waitForLayout();
     viewer.rerender();
+    if (currentFemPreset || geoSelect.value === "blockCylHoleFem3d") {
+      runFemOnCurrentMesh();
+    } else {
+      updateFemStats(null);
+    }
   } catch (error) {
     const message = formatUserError(error, "Meshing");
     console.error(message);
@@ -427,6 +567,8 @@ async function boot() {
   });
   gmsh.initialize();
   gmsh.setOptionNumber("General.NumThreads", 1);
+  window.__gmshWasmHasOcc = gmsh.hasOpenCascade?.() ?? false;
+  window.__gmshWasmCapabilities = gmsh.getCapabilities?.() ?? {};
   let err = gmsh.getLastError();
   if (err) throw new Error(err);
 
@@ -472,6 +614,28 @@ async function boot() {
   volumeRecombine3dConformity.addEventListener("change", applyVolumeFillToOptions);
   volumeOptimizePyramids.addEventListener("change", applyVolumeFillToOptions);
   generateBtn.addEventListener("click", generateMesh);
+  femRun.addEventListener("click", runFemOnCurrentMesh);
+  femField.addEventListener("change", applyFemDisplayOptions);
+  femWarpScale.addEventListener("input", () => {
+    updateFemWarpLabel();
+    applyFemDisplayOptions();
+  });
+  femForce.addEventListener("input", updateFemForceLabel);
+  femFrames.addEventListener("change", applyFemDisplayOptions);
+  femFrame.addEventListener("input", () => {
+    if (femAnimate.checked || !viewer?.femResult) return;
+    viewer.setFemAnimationOptions({ frame: Number(femFrame.value) });
+  });
+  femFps.addEventListener("input", () => {
+    updateFemFpsLabel();
+    if (femAnimate.checked) applyFemDisplayOptions();
+  });
+  femAnimate.addEventListener("change", applyFemDisplayOptions);
+  updateFemFpsLabel();
+  syncFemFrameControls({ frame: 0, frameCount: Number(femFrames.value) || 24, playing: false });
+  updateFemWarpLabel();
+  updateFemForceLabel();
+  updateFemStats(null);
   centerTabButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       switchCenterPane(btn.dataset.pane).catch((error) => {
@@ -483,7 +647,9 @@ async function boot() {
   });
 
   setCenterPane("code");
-  setStatus("Ready. Edit model.geo and switch to 3D view to mesh and preview.");
+  const caps = window.__gmshWasmCapabilities;
+  const solverNote = caps.builtInSolver ? "built-in solver linked" : "browser FEM only";
+  setStatus(`Ready. ${solverNote}. PETSc/GetDP: desktop Gmsh only.`);
 }
 
 boot().catch((error) => {

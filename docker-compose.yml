@@ -4,7 +4,18 @@ services:
     build:
       context: .
       target: wasm
+      args:
+        ENABLE_WASM_OCC: "0"
     image: gmsh-wasm:local
+
+  wasm-occ:
+    profiles: ["build"]
+    build:
+      context: .
+      target: wasm
+      args:
+        ENABLE_WASM_OCC: "1"
+    image: gmsh-wasm:occ
 
   wasm-export:
     profiles: ["setup"]

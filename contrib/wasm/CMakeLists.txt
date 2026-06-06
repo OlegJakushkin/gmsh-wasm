@@ -34,9 +34,18 @@ add_custom_target(mesh_options ALL DEPENDS ${MESH_OPTIONS_JSON})
 
 add_executable(gmsh_wasm bindings.cpp)
 target_link_libraries(gmsh_wasm PRIVATE lib ${GMSH_EXTERNAL_LIBRARIES})
-target_include_directories(gmsh_wasm PRIVATE ${GMSH_ROOT}/api)
+target_include_directories(gmsh_wasm PRIVATE
+  ${GMSH_ROOT}/api
+  ${CMAKE_BINARY_DIR}/gmsh/src/common
+)
 
 target_compile_options(gmsh_wasm PRIVATE -sNO_DISABLE_EXCEPTION_CATCHING)
+
+if(ENABLE_WASM_OCC)
+  set(_GMSH_WASM_INITIAL_MEMORY 1073741824)
+else()
+  set(_GMSH_WASM_INITIAL_MEMORY 536870912)
+endif()
 
 target_link_options(gmsh_wasm PRIVATE
   -lembind
@@ -44,7 +53,7 @@ target_link_options(gmsh_wasm PRIVATE
   -sEXPORT_NAME=createGmshModule
   -sEXPORT_ES6=1
   -sENVIRONMENT=web,node
-  -sINITIAL_MEMORY=536870912
+  -sINITIAL_MEMORY=${_GMSH_WASM_INITIAL_MEMORY}
   -sALLOW_MEMORY_GROWTH=1
   -sSTACK_SIZE=33554432
   -sFORCE_FILESYSTEM=1
